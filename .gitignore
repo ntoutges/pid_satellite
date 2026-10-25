@@ -6,4 +6,6 @@
 
 # Ignore submodules
 lib/csch/
-lib/rval/
+lib/rval//lib/csch
+/lib/rval
+/lib/rval/cmd
