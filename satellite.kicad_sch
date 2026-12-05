@@ -744,314 +744,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "discrete_power:18650_BMS"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "discrete_power:18650_BMS"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "18650_BMS_1_1"
-				(rectangle
-					(start -7.62 -1.27)
-					(end 7.62 -10.16)
-					(stroke
-						(width 0.254)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(text "18650 BMS"
-					(at -1.778 -8.89 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(pin power_out line
-					(at 10.16 -6.35 180)
-					(length 2.54)
-					(name "Batt-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -10.16 -6.35 0)
-					(length 2.54)
-					(name "Pwr-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -10.16 -3.81 0)
-					(length 2.54)
-					(name "Pwr+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 10.16 -3.81 180)
-					(length 2.54)
-					(name "Batt+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "discrete_power:3A_Buck"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "discrete_power:3A_Buck"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "3A_Buck_1_1"
-				(rectangle
-					(start -6.35 -1.27)
-					(end 6.35 -10.16)
-					(stroke
-						(width 0)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(text "Buck"
-					(at 3.81 -9.144 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(pin input line
-					(at -8.89 -8.89 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -8.89 -3.81 0)
-					(length 2.54)
-					(name "Vin+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 8.89 -3.81 180)
-					(length 2.54)
-					(name "Vout+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "discrete_power:3V7_Boost"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2704,10 +2396,6 @@
 		(uuid "759a0e66-95f0-40eb-8240-373383472db9")
 	)
 	(no_connect
-		(at 95.25 58.42)
-		(uuid "7c7f8573-541f-4635-ba73-39d11c72d3ca")
-	)
-	(no_connect
 		(at 179.07 116.84)
 		(uuid "84f4c529-d42b-4d13-ae6c-632c5630ae95")
 	)
@@ -2797,7 +2485,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 53.34) (xy 95.25 53.34)
+			(xy 80.01 53.34) (xy 115.57 53.34)
 		)
 		(stroke
 			(width 0)
@@ -2867,7 +2555,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 83.82) (xy 92.71 83.82)
+			(xy 80.01 83.82) (xy 115.57 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2884,26 +2572,6 @@
 			(type default)
 		)
 		(uuid "2f673826-a6e8-4ad7-a719-02a08fc1d5fc")
-	)
-	(wire
-		(pts
-			(xy 113.03 83.82) (xy 115.57 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33e7562e-b3b0-450e-81ff-775e3efe11e7")
-	)
-	(wire
-		(pts
-			(xy 115.57 53.34) (xy 113.03 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34d3fc4f-a22d-4cc7-95da-acf24c21527f")
 	)
 	(wire
 		(pts
@@ -3097,16 +2765,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 62.23) (xy 104.14 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "839191ed-e461-4c8d-90f4-1292019d87d3")
-	)
-	(wire
-		(pts
 			(xy 127 116.84) (xy 127 118.11)
 		)
 		(stroke
@@ -3127,7 +2785,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 81.28) (xy 92.71 81.28)
+			(xy 80.01 81.28) (xy 115.57 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3297,16 +2955,6 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 81.28) (xy 115.57 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9a6e759-eb41-4624-a58a-8227b3b1c725")
-	)
-	(wire
-		(pts
 			(xy 133.35 83.82) (xy 130.81 83.82)
 		)
 		(stroke
@@ -3395,7 +3043,7 @@
 		)
 		(uuid "f6e673db-1ec7-42c9-a731-c8ca64dda4f7")
 	)
-	(label "+9V"
+	(label "+5V"
 		(at 81.28 53.34 0)
 		(effects
 			(font
@@ -4612,92 +4260,6 @@
 		)
 	)
 	(symbol
-		(lib_id "discrete_power:18650_BMS")
-		(at 102.87 77.47 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5a4bf113-3c93-4b5b-b60f-5fcd320dd62a")
-		(property "Reference" "U3"
-			(at 102.87 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" ""
-			(at 102.87 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "discrete_power:18650_BMS"
-			(at 102.87 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 102.87 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 102.87 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "ee8c336d-215f-4973-a4a9-d30055edc06a")
-		)
-		(pin "3"
-			(uuid "d24a4d70-713d-49ed-a1b2-e47ac059332d")
-		)
-		(pin "4"
-			(uuid "b6cc27cf-5321-49cd-b688-51dde029e5f3")
-		)
-		(pin "1"
-			(uuid "bd043ed9-dec2-4cee-96f4-fdd62be8b8b7")
-		)
-		(instances
-			(project "satellite"
-				(path "/e8156942-64c2-4da2-b2f6-72a3dc8a6691"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "discrete_power:MT3608")
 		(at 143.51 49.53 0)
 		(unit 1)
@@ -5462,92 +5024,6 @@
 		)
 	)
 	(symbol
-		(lib_id "discrete_power:3A_Buck")
-		(at 104.14 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "983be640-b684-47bc-a4be-797fe0fa3048")
-		(property "Reference" "U5"
-			(at 104.14 48.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" ""
-			(at 104.14 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "discrete_power:3A_Buck"
-			(at 104.14 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "bf68b04c-3cad-4515-82fb-7eaf761c22ed")
-		)
-		(pin "2"
-			(uuid "9a3ab579-ac8a-4198-9f46-7964337c927d")
-		)
-		(pin "1"
-			(uuid "1dc0fce7-6728-4b52-b58e-b0c8e1efd852")
-		)
-		(pin "3"
-			(uuid "3ab1c2d7-67f4-4d84-81cc-45ba8e04f813")
-		)
-		(instances
-			(project "satellite"
-				(path "/e8156942-64c2-4da2-b2f6-72a3dc8a6691"
-					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
 		(at 81.28 134.62 0)
 		(unit 1)
@@ -6252,84 +5728,6 @@
 			(project "satellite"
 				(path "/e8156942-64c2-4da2-b2f6-72a3dc8a6691"
 					(reference "#PWR06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 104.14 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e11d3ab3-80b0-4d32-a674-0ba471358206")
-		(property "Reference" "#PWR02"
-			(at 104.14 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 104.14 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 104.14 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1bcb6919-f204-4f31-8760-422c1556ecf5")
-		)
-		(instances
-			(project "satellite"
-				(path "/e8156942-64c2-4da2-b2f6-72a3dc8a6691"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
