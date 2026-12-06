@@ -3043,7 +3043,7 @@
 		)
 		(uuid "f6e673db-1ec7-42c9-a731-c8ca64dda4f7")
 	)
-	(label "+5V"
+	(label "5V"
 		(at 81.28 53.34 0)
 		(effects
 			(font
