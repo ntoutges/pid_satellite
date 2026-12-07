@@ -1,6 +1,7 @@
 #include "debug.h"
 
 void _debug_index_get(AsyncWebServerRequest* request);
+void _debug_console_get(AsyncWebServerRequest* request);
 void _debug_ws_event(AsyncWebSocket* server, AsyncWebSocketClient* client, AwsEventType type, void* arg, uint8_t* data, size_t len);
 void _debug_send_buf(); // Send current send buffer to debug interfaces (WiFi + Serial)
 
@@ -28,7 +29,9 @@ void debug_init() {
     // Setup webserver, accessed via AP
     _debug_ws.onEvent(_debug_ws_event);
     _debug_server.addHandler(&_debug_ws);
-    _debug_server.on("/", HTTP_GET, _debug_index_get); // Listen for index path
+    _debug_server.on("/", HTTP_GET, _debug_index_get); // Serve main app
+    _debug_server.on("/console", HTTP_GET, _debug_console_get); // Serve debug console
+
 
     _debug_server.begin();
 }
@@ -48,6 +51,10 @@ void t_debug_cleanup() {
 }
 
 void _debug_index_get(AsyncWebServerRequest* request) {
+    request->send(200, "text/html", app_html);
+}
+
+void _debug_console_get(AsyncWebServerRequest* request) {
     request->send(200, "text/html", picom_html);
 }
 

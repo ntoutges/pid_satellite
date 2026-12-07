@@ -12,6 +12,7 @@
 
 #include "wifi_config.h"
 #include "pages/picom_html.h"
+#include "pages/app_html.h"
 
 extern csch_t sched;
 extern cmd_t shell;
