@@ -1,0 +1,407 @@
+:root {
+    --remote-inerp-ms: 100ms;
+}
+
+/* ================================
+   Global layout
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    color: #eee;
+    font-family: sans-serif;
+    touch-action: none;
+    background: #181a1f;
+}
+
+#main-container {
+    flex: 1;
+    min-height: 0;
+    background: #181a1f;
+
+    position: relative;
+    grid-area: controls;
+}
+
+/* ================================
+   Rotation control
+================================ */
+
+#rotation-container {
+    height: 100%;
+    flex: 1;
+
+    position: relative;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Outer rotation ring */
+#rotation-border {
+    position: relative;
+
+    width: min(75vw, 75vh, 420px);
+    aspect-ratio: 1;
+
+    border: 3px solid #555b68;
+    border-radius: 50%;
+
+    touch-action: none;
+    transform-origin: 50% 50%;
+}
+
+/* Draggable rotation handle */
+#rotation-handle,
+#rotation-handle-shadow {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+#rotation-handle::after,
+#rotation-handle-shadow::after {
+    content: "";
+    position: relative;
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    background: #55aaff;
+    border: 2px solid #c5e5ff;
+
+    /* Center on ring */
+    translate: 50% 0;
+
+    cursor: grab;
+    touch-action: none;
+
+    transition: scale 100ms ease-in-out;
+}
+#rotation-border.dragging #rotation-handle::after {
+    scale: 1.8;
+    transition: scale 100ms cubic-bezier(0.32, 0.02, 0, 2.85);
+}
+#rotation-container.loading #rotation-handle::after {
+    filter: brightness(0.4);
+}
+
+/* Differentiate shadow */
+#rotation-handle-shadow {
+    transition: rotate var(--remote-inerp-ms) linear;
+}
+#rotation-handle-shadow::after {
+    background: #55aaff;
+    border: none;
+    opacity: 0.5;
+}
+
+/* Secondary rotation axis */
+#rotation-arrow {
+    position: absolute;
+
+    width: min(70vw, 70vh, 350px);
+
+    object-fit: contain;
+    pointer-events: none;
+
+    /* Initially centered */
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    transform-origin: 50% 50%;
+
+    transition: rotate var(--remote-inerp-ms) linear;
+}
+
+/* ================================
+   Drawer panels
+================================ */
+
+#pid,
+#graphs {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    flex-shrink: 0;
+    height: 32px;
+
+    background: #252830;
+    border-radius: 18px 18px 0 0;
+
+    transition:
+        height 250ms ease,
+        border-radius 250ms ease;
+
+    overflow: hidden;
+}
+#graphs {
+    grid-area: graphs;
+}
+
+/* Expand clicked tabs */
+body:has(#pid-toggle:checked) #pid,
+body:has(#graphs-toggle:checked) #graphs {
+    height: 100%;
+    border-radius: 0px;
+}
+
+/* Collapse unclicked tab */
+body:has(.drawer-states:checked) #pid,
+body:has(.drawer-states:checked) #graphs {
+    height: 0px;
+}
+
+/* Mobile graph handle */
+.drawer-handle {
+    width: 44px;
+    height: 5px;
+
+    margin: 12px auto 15px;
+
+    border-radius: 10px;
+    background: #777d89;
+
+    cursor: pointer;
+}
+
+/* ================================
+    PID-Drawer-Specific Styling
+================================ */
+
+#pid {
+    border-radius: 0 0 18px 18px;
+    flex-direction: column-reverse;
+    align-items: center;
+
+    font-size: 2em;
+    grid-area: pid;
+}
+
+#pid-input-center {
+    min-height: 0;
+    overflow: hidden;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 0.5em;
+}
+
+.pid-inputs {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: min-content 8ch;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5em;
+}
+/*  */
+.pid-row {
+    display: contents;
+}
+
+.pid-row label {
+    font-weight: 600;
+    color: #aeb5c3;
+    width: 20px;
+}
+
+.pid-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+
+    color: #eee;
+    background: #181a1f;
+    border: 1px solid #454b58;
+    border-radius: 6px;
+
+    font-size: 1em;
+}
+
+#pid-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    color: #aeb5c3;
+    background: #30343e;
+    border: 1px solid #454b58;
+    border-radius: 8px;
+
+    font-size: 0.65em;
+    cursor: pointer;
+
+    transition:
+        background 0.15s,
+        color 0.15s;
+
+    user-select: none;
+}
+
+#pid-reset img {
+    width: 1.2em;
+    height: 1.2em;
+    object-fit: contain;
+}
+
+#pid-reset:hover {
+    background: #3b414d;
+    color: #fff;
+}
+
+#pid-reset:active {
+    background: #454b58;
+}
+
+/* ================================
+   Loading indicator
+================================ */
+
+#loading-spinner {
+    position: absolute;
+
+    width: min(15vw, 15vh, 100px);
+    aspect-ratio: 1 / 1;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: 0 0;
+
+    border: 6px solid #555b68;
+    border-top-color: #ffe055;
+    border-radius: 50%;
+
+    animation: loading-spin 1.5s cubic-bezier(0.47, -0.65, 0.43, 1.59) infinite;
+
+    display: none;
+    pointer-events: none;
+}
+
+/* Spinner animation */
+@keyframes loading-spin {
+    0% {
+        rotate: 0deg;
+    }
+    100% {
+        rotate: 360deg;
+    }
+}
+
+/* Loading state */
+#rotation-container.loading #loading-spinner {
+    display: block;
+}
+#rotation-container.loading #rotation-arrow {
+    display: none;
+}
+
+/* ================================
+   Toolbox
+================================ */
+#toolbox {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 40px;
+}
+
+.toolbox-items {
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* Hide toolbox items based on state */
+#main-container.fullscreen .toolbox-items[data-action="fullscreen-enter"] {
+    display: none;
+}
+#main-container:not(.fullscreen) .toolbox-items[data-action="fullscreen-exit"] {
+    display: none;
+}
+
+#main-container.paused .toolbox-items[data-action="pause"] {
+    display: none;
+}
+#main-container:not(.paused) .toolbox-items[data-action="play"] {
+    display: none;
+}
+
+/* ================================
+   Desktop layout
+================================ */
+
+@media (min-width: 768px) {
+    body {
+        display: grid;
+        grid-template-areas:
+            "controls pid"
+            "controls graphs";
+        grid-template-columns: auto 35%;
+    }
+
+    #rotation-container {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #rotation-border {
+        width: min(70%, 70vh, 480px);
+    }
+
+    #graphs,
+    #pid {
+        height: 100% !important;
+
+        border-radius: 0;
+        border-left: 1px solid #393d47;
+    }
+
+    /* Handle is unnecessary on desktop */
+    .drawer-handle {
+        display: none;
+    }
+}
