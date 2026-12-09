@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>PiCO Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.ts" type="module" defer></script>
+</head>
+
+<body>
+    <!-- HTML-only state -->
+    <input type="checkbox" id="pid-toggle" class="drawer-states" hidden>
+    <input type="checkbox" id="graphs-toggle" class="drawer-states" hidden>
+
+    <label id="pid" for="pid-toggle">
+        <div class="drawer-handle"></div>
+
+        <div id="pid-input-center">
+            <div class="pid-inputs">
+                <div class="pid-row">
+                    <label for="pid-p">P</label>
+                    <input id="pid-p" type="number" step="0.01" value="1.0">
+                </div>
+
+                <div class="pid-row">
+                    <label for="pid-i">I</label>
+                    <input id="pid-i" type="number" step="0.01" value="0.0">
+                </div>
+
+                <div class="pid-row">
+                    <label for="pid-d">D</label>
+                    <input id="pid-d" type="number" step="0.01" value="0.0">
+                </div>
+            </div>
+
+            <button id="pid-reset" type="button">
+                <img src="material_symbols/refresh.svg" alt="">
+                <span>Refresh</span>
+            </button>
+
+        </div>
+    </label>
+
+    <!-- Main device data -->
+    <div id="main-container" class="loading">
+
+        <!-- Useful actions -->
+        <div id="toolbox">
+
+            <img src="./material_symbols/fullscreen.svg" class="toolbox-items" data-action="fullscreen-enter"
+                title="Enter Fullscreen">
+            <img src="./material_symbols/fullscreen_exit.svg" class="toolbox-items" data-action="fullscreen-exit"
+                title="Exit Fullscreen">
+
+            <img src="./material_symbols/play_arrow.svg" class="toolbox-items" data-action="play"
+                title="Enter Fullscreen">
+            <img src="./material_symbols/pause.svg" class="toolbox-items" data-action="pause" title="Exit Fullscreen">
+
+        </div>
+
+        <!-- Rotation data -->
+        <div id="rotation-container">
+
+            <!-- Visualize device rotation -->
+            <div id="rotation-border">
+                <div id="rotation-handle"></div>
+                <div id="rotation-handle-shadow"></div>
+            </div>
+
+            <!-- Actual device rotation -->
+            <img id="rotation-arrow" src="./material_symbols/chevron_right.svg">
+
+            <!-- Show loading while connecting -->
+            <div id="loading-spinner"></div>
+
+        </div>
+
+    </div>
+
+    <label id="graphs" for="graphs-toggle">
+        <div class="drawer-handle"></div>
+    </label>
+
+</body>
+
+</html>
