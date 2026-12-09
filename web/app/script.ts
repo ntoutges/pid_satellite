@@ -2,12 +2,41 @@ import "./toolbox.js";
 import * as pid from "./pid.js";
 import { ensureSocket, setReady, setRx, tx } from "./socket.js";
 import { sendCmdDebounced } from "./cmd.js";
+import { Graph } from "./graph.js";
 
 const rotContainer = document.getElementById("rotation-container")!;
 const rotationBorder = document.getElementById("rotation-border")!;
 const desiredRotEl = document.getElementById("rotation-handle")!;
 const shadowRotEl = document.getElementById("rotation-handle-shadow")!;
 const actualRotEl = document.getElementById("rotation-arrow")!;
+
+const errGraph = new Graph(document.getElementById("err-graph")!, {
+    period: 10000,
+    grid: {
+        x: 1000,
+        y: "auto",
+    },
+    title: "Error",
+    ylim: "hold",
+});
+const outGraph = new Graph(document.getElementById("out-graph")!, {
+    period: 10000,
+    grid: {
+        x: 1000,
+        y: "auto",
+    },
+    title: "PID Output",
+    ylim: "hold",
+});
+const rotGraph = new Graph(document.getElementById("rot-graph")!, {
+    period: 10000,
+    grid: {
+        x: 1000,
+        y: "auto",
+    },
+    title: "Rotation",
+    ylim: [-180, 180],
+});
 
 // +---------+
 // | Connect |
@@ -132,11 +161,16 @@ function processLine(line: string) {
         // Update current rotation visualization
         case "crot":
             setRotation(actualRotEl, value);
+            rotGraph.push((((value % 360) + 360) % 360) - 180); // Normalize to [-180, 180]
             break;
 
         // System outputs
         case "err":
+            errGraph.push(value);
+            break;
+
         case "out":
+            outGraph.push(value);
             break;
 
         // P/I/D coefficients

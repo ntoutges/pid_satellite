@@ -405,3 +405,15 @@ body:has(.drawer-states:checked) #graphs {
         display: none;
     }
 }
+
+#graph-container {
+    flex: 1;
+    position: relative;
+
+    overflow-y: auto;
+    min-height: 0;
+}
+
+#graph-container > div {
+    aspect-ratio: 16 / 9;
+}
