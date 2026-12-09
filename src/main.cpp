@@ -103,7 +103,7 @@ float system_out = 0;
 float error;
 
 void t_controller() {
-    csch_cqueue(100); // Run as fast as possible
+    csch_cqueue(0); // Run as fast as possible
 
     error = desired_rotation - gyro_read();
 
