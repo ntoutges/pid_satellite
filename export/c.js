@@ -8,11 +8,10 @@ const outFile = "app_html.h";
 const input = fs.readFileSync(`${buildDir}/${inFile}`, "utf8");
 
 // Transform file to `c` standard
-const escapedInput = input.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 const output = `#ifndef _APP_HTML
 #define _APP_HTML
 
-const char app_html[] = R"rawliteral(${escapedInput})rawliteral";
+const char app_html[] = R"rawliteral(${input})rawliteral";
 
 #endif`;
 

@@ -109,9 +109,13 @@ function setRotation(el: HTMLElement, deg: number) {
 
 function processLine(line: string) {
     // Extract rval data
-    const [cmd, key, valueStr] = line.split(" ");
+    let [cmd, key, valueStr] = line.split(" ");
 
     if (cmd !== "!set" || key === undefined || valueStr === undefined) return; // Ignore non-set/improper commands
+
+    // Account for keys in quotes
+    if (key.startsWith('"') && key.startsWith('"'))
+        key = key.substring(1, key.length - 1);
 
     // Assume `value` is a number; Extract value
     const value = parseFloat(
