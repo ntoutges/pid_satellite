@@ -1,8 +1,8 @@
 #include <Arduino.h>
 
 // Motor control pins
-#define MOTOR_A D2
-#define MOTOR_B D3
+#define MOTOR_A D3
+#define MOTOR_B D2
 
 // Connected unused (but available) GPIO pins
 #define GPIO0 D0

@@ -70,8 +70,7 @@ void setup() {
     p_controller = csch_task_fork(&sched, t_controller);
     csch_task_fork(&sched, t_updater);
 
-    // @TODO: Fill kp, ki, kd, with real values
-    pid = pid_create(0, 0, 0);
+    pid = pid_create(0, 0, 0); // Initial PID values set via rval
 
     // Initialize rval data
     rval_decl_i16(&rv, "s", false);   // Override motor speed
@@ -90,6 +89,11 @@ void setup() {
     cmd_attach(&shell, "start", a_start, NULL);
     cmd_attach(&shell, "stop", a_stop, NULL);
 
+    // Initialize known good PID values
+    rval_set_f(&rv, "p", 1);
+    rval_set_f(&rv, "i", 0.4);
+    rval_set_f(&rv, "d", 0.3);
+
     // Run scheduler
     while (true) {
         csch_tick(&sched);
@@ -103,7 +107,7 @@ float system_out = 0;
 float error;
 
 void t_controller() {
-    csch_cqueue(0); // Run as fast as possible
+    csch_cqueue(100); // Run as fast as possible
 
     error = desired_rotation - gyro_read();
 

@@ -18,10 +18,10 @@
 
 #include "pins.h"
 
-#define MOTOR_PULSE_THRESH 70   // Below threshold, quick pulse is applied to start motor
-#define MOTOR_PULSE_MS 50       // Length of starting impulse
-#define MOTOR_PULSE_AMP 70      // Amplitude of starting impulse
-#define MOTOR_MIN_SPEED 30      // Minimum sustainable PWM value
+#define MOTOR_PULSE_THRESH 80   // Below threshold, quick pulse is applied to start motor
+#define MOTOR_PULSE_MS 80       // Length of starting impulse
+#define MOTOR_PULSE_AMP 80      // Amplitude of starting impulse
+#define MOTOR_MIN_SPEED 40      // Minimum sustainable PWM value
 
 typedef enum motor_state_t {
     MOTOR_S_IDLE,           // Idle state, motors running normally
