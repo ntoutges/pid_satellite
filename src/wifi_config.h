@@ -1,4 +1,4 @@
 // WiFi setup
 
-#define WIFI_SSID "PiCO Motor"
-#define WIFI_PASS "31415926"
+#define WIFI_SSID "PID Satellite"
+#define WIFI_PASS "password4321"
