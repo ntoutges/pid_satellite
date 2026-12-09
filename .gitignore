@@ -1,3 +1,5 @@
 *.lck
 satellite-backups/
 .history/
+output/
+gerber
